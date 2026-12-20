@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru" data-theme="light" data-color="jade">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#176b63">
+  <meta name="description" content="MediLingua reader — конспекты, короткие опросники и тесты по патологии в отдельном окне.">
+  <title>MediLingua Reader</title>
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="reader.css?v=46">
+  <script src="../assets/protect.js?v=43" defer></script>
+  <script>!function(){try{var t=JSON.parse(localStorage.getItem("ml-profile")||"{}"),e=localStorage.getItem("ml-theme-mode")||"light",a=null;try{window.parent!==window&&(a=window.parent.document.documentElement)}catch(t){}var o=a&&a.dataset.theme?"dark"===a.dataset.theme:"dark"===e||"system"===e&&matchMedia("(prefers-color-scheme: dark)").matches||"dark"===t.theme,d=document.documentElement;d.dataset.theme=o?"dark":"light",d.dataset.color=a&&a.dataset.color||t.colorScheme||"jade";var n=a&&a.dataset.skin||t.skin;n&&"default"!==n&&(d.dataset.skin=n);var r=a&&a.dataset.fontSize||t.fontSize,l=a&&a.dataset.fontStyle||t.fontStyle;r&&(d.dataset.fontSize=r),l&&(d.dataset.fontStyle=l)}catch(t){}}();</script>
+</head>
+<body>
+  <a class="skip-link" href="#reader-main">К содержимому</a>
+  <header class="reader-topbar">
+    <a class="reader-brand" href="catalog.html" aria-label="MediLingua Reader — каталог">
+      <span class="reader-brand-mark">M</span>
+      <span><b>MediLingua</b><small>READER</small></span>
+    </a>
+    <div class="reader-top-actions">
+      <div class="reader-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ru" class="active">RU</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <div class="reader-theme" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-mode="light" title="Светлая тема" aria-label="Светлая тема">☀</button>
+        <button type="button" data-theme-mode="dark" title="Тёмная тема" aria-label="Тёмная тема">☾</button>
+        <button type="button" data-theme-mode="system" title="Системная тема" aria-label="Системная тема">◐</button>
+      </div>
+      <button class="reader-menu-button" id="reader-menu-button" type="button" aria-expanded="false" aria-controls="reader-sidebar">☰ <span>Разделы</span></button>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-sidebar" id="reader-sidebar" aria-label="Навигация по главе">
+      <a class="reader-back" href="catalog.html">← <span>Все книги</span></a>
+      <label class="reader-chapter-label" for="chapter-select">Глава</label>
+      <select id="chapter-select" class="reader-chapter-select"></select>
+      <div class="reader-sidebar-separator"></div>
+      <p class="reader-sidebar-title">Разделы конспекта</p>
+      <nav class="reader-section-nav" id="section-nav"></nav>
+      <div class="reader-sidebar-bottom">
+        <a href="sources.html" target="_blank" rel="noopener">Источники и проверка ↗</a>
+        <span>Учебный материал · не медицинская рекомендация</span>
+      </div>
+    </aside>
+    <button class="reader-scrim" id="reader-scrim" type="button" aria-label="Закрыть навигацию" hidden></button>
+
+    <main class="reader-main" id="reader-main">
+      <section class="reader-hero">
+        <div class="reader-hero-copy">
+          <p class="reader-eyebrow" id="reader-eyebrow">MEDILIBRARY / PATHOLOGY</p>
+          <h1 id="reader-title">Загрузка…</h1>
+          <p id="reader-subtitle"></p>
+          <div class="reader-hero-meta" id="reader-meta"></div>
+        </div>
+        <div class="reader-hero-mark" aria-hidden="true">✦</div>
+      </section>
+
+      <nav class="reader-tabs" role="tablist" aria-label="Режимы reader">
+        <button type="button" class="reader-tab active" data-mode="notes" role="tab" aria-selected="true"><span aria-hidden="true">▤</span> Конспект</button>
+        <button type="button" class="reader-tab" data-mode="poll" role="tab" aria-selected="false"><span aria-hidden="true">⚡</span> Опросник</button>
+        <button type="button" class="reader-tab" data-mode="quiz" role="tab" aria-selected="false"><span aria-hidden="true">✓</span> Тест</button>
+      </nav>
+      <div id="reader-content" class="reader-content" aria-live="polite"></div>
+    </main>
+  </div>
+  <footer class="reader-footer">MediLingua Reader · короткие сессии · результаты остаются в этом браузере</footer>
+
+  <script src="reader-chapters.js?v=46"></script>
+  <script src="question-bank.js?v=46"></script>
+  <script src="reader.js?v=46"></script>
+</body>
+</html>

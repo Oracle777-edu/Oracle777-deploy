@@ -1,0 +1,1 @@
+!function(){var a=location.pathname.match(/chapter-(\d+)/),t=a?Number(a[1]):1,e=a?"../":"",o=(location.hash.match(/^#(notes|poll|quiz)$/)||[])[1]||"notes",c=(location.search.match(/[?&]tab=(notes|poll|quiz)(?:&|$)/)||[])[1]||null;location.replace(e+"reader.html?chapter="+t+"&mode="+(c||o)+"&chapter_path=chapter-"+t)}();

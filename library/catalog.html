@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b63">
+<title>Книги · MediLingua</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/protect.js?v=43" defer></script>
+<style>
+:root{
+  font-family:"DM Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#19332f;background:#f4f7f6;
+  --surface:#fff;--surface-soft:#f0f5f3;--surface-hover:#eaf1ee;
+  --text:#19332f;--text-soft:#405752;--muted:#748681;
+  --border:#e0e9e5;--border-strong:#cad9d3;
+  --primary:#176b63;--primary-dark:#0e514b;--primary-soft:#e2f2ed;--mint:#a7e6d8;
+  --shadow:0 4px 20px rgba(24,61,53,.045);--shadow-lg:0 18px 60px rgba(17,49,43,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg,#f4f7f6)}
+h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;letter-spacing:-.01em}
+.catalog{padding:clamp(16px,3vw,32px);max-width:1080px;margin:auto}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--primary);font-weight:700;font-size:13.5px;margin-bottom:16px}
+.intro{background:linear-gradient(135deg,#14584f,#176b63 60%,#1a7a6d);color:#fff;border-radius:20px;padding:clamp(24px,4vw,38px);display:flex;gap:20px;align-items:center;justify-content:space-between;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.intro:after{content:"✦";position:absolute;right:4%;top:-46px;font-size:200px;color:#ffffff0f;pointer-events:none}
+.intro .tag{color:var(--mint);letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;font-weight:800}
+.intro h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:12px 0 8px}
+.intro p{margin:0;color:#cfe8df;max-width:620px;font-size:14.5px;line-height:1.6}
+.intro .mark{width:64px;height:64px;border-radius:18px;background:#ffffff1f;border:1px solid #ffffff33;display:grid;place-items:center;color:#fff;font-weight:900;font-size:26px;flex:none}
+.note{margin:16px 0 0;padding:13px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:12.5px;line-height:1.6}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:30px 0 14px}
+.heading h2{margin:0;font-size:21px}
+.toggle-all{border:1px solid var(--border-strong);background:var(--surface);border-radius:10px;padding:8px 14px;font:700 12.5px "DM Sans",sans-serif;color:var(--text-soft);cursor:pointer;transition:.15s}
+.toggle-all:hover{border-color:var(--primary);color:var(--primary)}
+
+/* --- группы по авторам (сворачиваются) --- */
+.a-group{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .2s}
+.a-group:hover{box-shadow:var(--shadow-lg)}
+.a-head{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:background .15s}
+.a-head:hover{background:var(--surface-hover)}
+.a-ava{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font:800 19px Manrope,sans-serif;background:linear-gradient(135deg,var(--primary),#2f9e8f);color:#fff;box-shadow:0 6px 16px rgba(23,107,99,.28)}
+.a-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.a-meta strong{font:800 16px Manrope,sans-serif;color:var(--text)}
+.a-meta small{font-size:12.5px;color:var(--muted)}
+.a-count{flex:none;font:800 12px Manrope,sans-serif;color:var(--primary);background:var(--primary-soft);border-radius:999px;padding:5px 12px}
+.a-chev{flex:none;font-size:22px;color:var(--muted);transition:transform .3s cubic-bezier(.25,.9,.3,1)}
+.a-group.open .a-chev{transform:rotate(90deg)}
+.a-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.25,.9,.3,1)}
+.a-group.open .a-body{max-height:6000px}
+.book-block{padding:4px 18px 18px;border-top:1px dashed var(--border)}
+.book-title{display:flex;align-items:center;gap:8px;font:800 13.5px Manrope,sans-serif;color:var(--text-soft);margin:14px 0 12px}
+.book-title .b-ico{width:26px;height:26px;border-radius:8px;background:var(--primary-soft);display:grid;place-items:center;font-size:13px}
+.c-list{display:flex;flex-direction:column;gap:9px}
+.c-row{display:flex;align-items:center;gap:13px;padding:13px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:15px;color:inherit;text-decoration:none;transition:.16s;box-shadow:var(--shadow)}
+.c-row:hover{border-color:var(--primary);transform:translateX(3px);box-shadow:var(--shadow-lg)}
+.c-num{width:38px;height:38px;flex:none;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:13px;font-weight:800;font-family:Manrope,sans-serif}
+.c-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.c-t strong{font-size:15px;line-height:1.3;font-family:Manrope,sans-serif;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c-t small{color:var(--muted);font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-meta{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.c-meta b{font:800 13.5px Manrope,sans-serif;color:var(--text-soft)}
+.c-meta small{font-size:10px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.c-go{flex:none;width:32px;height:32px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:15px;font-weight:800;transition:.16s}
+.c-row:hover .c-go{background:var(--primary);color:#fff;transform:translateX(2px)}
+footer{text-align:center;padding:26px 20px 34px;color:var(--muted);font-size:12px}
+@media(max-width:480px){
+  .a-head{padding:14px}
+  .a-ava{width:42px;height:42px}
+  .c-row{padding:11px 12px;gap:11px}
+  .c-num{width:34px;height:34px;border-radius:11px;font-size:12px}
+  .c-t strong{font-size:14px}
+  .c-meta b{font-size:12.5px}
+}
+</style>
+<link rel="stylesheet" href="style.css">
+<script>!function(){function t(){var t=document.documentElement,e=null;try{window.top!==window.self&&window.top.document&&(e=window.top.document.documentElement)}catch(t){}var o={};try{o=JSON.parse(localStorage.getItem("ml-profile")||"{}")}catch(t){}t.dataset.theme=e&&e.dataset.theme||("dark"===o.theme?"dark":"light"),t.dataset.color=e&&e.dataset.color||o.colorScheme||"jade";var a=e&&e.dataset.skin||o.skin||"default";a&&"default"!==a?t.dataset.skin=a:delete t.dataset.skin,o.fontSize&&(t.dataset.fontSize=o.fontSize),o.fontStyle&&(t.dataset.fontStyle=o.fontStyle),window.top!==window.self&&t.classList.add("embedded")}t(),window.addEventListener("storage",function(e){e.key&&"ml-profile"!==e.key||t()});try{window.top!==window.self&&window.top.document&&new MutationObserver(t).observe(window.top.document.documentElement,{attributes:!0,attributeFilter:["data-theme","data-color","data-skin","data-font-size","data-font-style"]})}catch(t){}}();</script>
+</head>
+<body>
+<main class="catalog">
+  <a class="back" href="../index.html" target="_top">← На главную</a>
+  <div class="intro">
+    <div>
+      <div class="tag">Учебная библиотека · USMLE Step 1</div>
+      <h1>Патология: конспекты и практика</h1>
+      <p>Изучайте темы по книге на русском и английском: конспект, короткий опросник с мгновенной проверкой и тест с результатом. Reader доступен из каталога библиотеки.</p>
+    </div>
+    <div class="mark" aria-hidden="true">📖</div>
+  </div>
+  <p class="note">Учебный прототип: конспекты — краткие обзоры по темам книги. В reader сессии состоят из 5–10 вопросов, а не из всего банка сразу. Результаты сохраняются в этом браузере. <a href="reader.html?chapter=1&amp;mode=notes&amp;chapter_path=chapter-1" target="_blank" rel="noopener">Открыть reader в отдельном окне ↗</a></p>
+  <div class="heading"><h2>Книги по авторам</h2><button class="toggle-all" id="toggleAll" type="button">Свернуть все</button></div>
+  <div id="authors"></div>
+</main>
+<footer>MediLingua · Learning library</footer>
+<script src="reader-chapters.js?v=46"></script>
+<script>!function(){function a(){var a=(location.hash||"").match(/ch=(\d+)(?:&tab=([a-z]+))?/);if(a){var t=Math.max(1,Math.min(28,Number(a[1]))),e=a[2]||"";return location.replace("./chapter-"+t+"/"+(e?"#"+e:"")),!0}return!1}a(),window.addEventListener("hashchange",a)}(),function(){var a="medilibrary-groups",t="undefined"!=typeof libraryChapters?libraryChapters:[],e={};t.forEach(function(a){var t=a[4]||"Другие авторы",n=a[5]||"Книга";(e[t]=e[t]||{})[n]=(e[t][n]||[]).concat([a])});var n={};try{n=JSON.parse(localStorage.getItem(a)||"{}")}catch(a){}var s=Object.keys(e).map(function(a){var t=e[a],s=Object.keys(t),r=s.reduce(function(a,e){return a+t[e].length},0),c=!1!==n[a],o=s.map(function(a){return'<div class="book-block"><div class="book-title"><span class="b-ico">📕</span>'+a+'</div><div class="c-list">'+t[a].map(function(a){var t=a[0],e=a[1],n=a[2],s=a[3];return'<a class="c-row" href="reader.html?chapter='+s+"&amp;mode=notes&amp;chapter_path=chapter-"+s+'"><span class="c-num">'+String(s).padStart(2,"0")+'</span><span class="c-t"><strong>'+t+"</strong><small>"+e+'</small></span><span class="c-meta"><b>'+n+'</b><small>вопросов</small></span><span class="c-go">→</span></a>'}).join("")+"</div></div>"}).join("");return'<section class="a-group'+(c?" open":"")+'" data-author="'+a+'"><button class="a-head" type="button" aria-expanded="'+c+'"><span class="a-ava">'+a.charAt(0).toUpperCase()+'</span><span class="a-meta"><strong>'+a+"</strong><small>"+s.length+" "+(1===s.length?"книга":"книги")+" · "+r+' глав</small></span><span class="a-count">'+r+'</span><span class="a-chev">›</span></button><div class="a-body">'+o+"</div></section>"}).join("");function r(){try{var t={};document.querySelectorAll(".a-group").forEach(function(a){t[a.dataset.author]=a.classList.contains("open")}),localStorage.setItem(a,JSON.stringify(t))}catch(a){}c()}function c(){var a=document.querySelectorAll(".a-group"),t=a.length&&Array.prototype.every.call(a,function(a){return a.classList.contains("open")});document.getElementById("toggleAll").textContent=t?"Свернуть все":"Развернуть все"}document.getElementById("authors").innerHTML=s,document.getElementById("authors").addEventListener("click",function(a){var t=a.target.closest(".a-head");if(t){var e=t.closest(".a-group").classList.toggle("open");t.setAttribute("aria-expanded",String(e)),r()}}),document.getElementById("toggleAll").addEventListener("click",function(){var a=document.querySelectorAll(".a-group"),t=Array.prototype.every.call(a,function(a){return a.classList.contains("open")});a.forEach(function(a){a.classList.toggle("open",!t),a.querySelector(".a-head").setAttribute("aria-expanded",String(!t))}),r()}),c()}();</script>
+</body>
+</html>
