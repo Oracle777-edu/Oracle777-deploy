@@ -1,1 +1,59 @@
-const CACHE="medilingua-v44",CORE=["./","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./assets/fonts.css","./assets/index-CNLlcvpV.css","./assets/index-library-v2-823cd32c.js","./assets/nav-drawer.js","./assets/perf-guard.js","./assets/library-nav.css","./assets/ny-promo.js","./assets/library-premium-bridge.js","./terms.html","./library/catalog.html","./library/chapters.js","./library/app.js","./library/style.css","./library/index.html","./library/chapter-2/app.js","./library/chapter-2/style.css","./library/chapter-3/app.js","./library/chapter-3/style.css","./library/chapter-4/app.js","./library/chapter-4/style.css","./library/chapter-5/app.js","./library/chapter-5/style.css","./library/chapter-6/app.js","./library/chapter-6/style.css","./library/chapter-7/app.js","./library/chapter-7/style.css","./library/chapter-8/app.js","./library/chapter-8/style.css","./library/chapter-9/app.js","./library/chapter-9/style.css","./library/chapter-10/app.js","./library/chapter-10/style.css","./library/chapter-11/app.js","./library/chapter-11/style.css","./library/chapter-12/app.js","./library/chapter-12/style.css","./library/chapter-13/app.js","./library/chapter-13/style.css"],HASHED_ASSET=/\/assets\/.*-[A-Za-z0-9_-]{8,}\.[a-z0-9]+$/i,pendingTextDbReads=new Map;function fetchTextDbShared(e){const t=pendingTextDbReads.get(e.url);if(t)return t;const s=(async()=>{const t=await fetch(e),s=await t.arrayBuffer();return{status:t.status,statusText:t.statusText,headers:t.headers,body:s}})();pendingTextDbReads.set(e.url,s);const a=()=>{pendingTextDbReads.get(e.url)===s&&pendingTextDbReads.delete(e.url)};return s.then(a,a),s}async function textDbResponse(e){const t=await fetchTextDbShared(e),s=new Headers(t.headers);s.delete("content-encoding"),s.delete("content-length"),s.delete("transfer-encoding");const a=[204,205,304].includes(t.status)?null:t.body;return new Response(a,{status:t.status,statusText:t.statusText,headers:s})}self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(async e=>{if(!await e.match("./"))return e.addAll(CORE).catch(()=>{})})),self.skipWaiting()}),self.addEventListener("activate",e=>{e.waitUntil((async()=>{const e=await caches.keys();await Promise.all(e.filter(e=>e!==CACHE&&e!==CACHE+"-data").map(e=>caches.delete(e))),await self.clients.claim()})())}),self.addEventListener("fetch",e=>{const t=e.request.method;if("GET"!==t&&"POST"!==t)return;const s=new URL(e.request.url);if("textdb.dev"===s.hostname){const s=caches.open(CACHE+"-data");return"GET"!==t?void e.respondWith(fetch(e.request).then(async t=>{if(t&&t.ok)try{const t=await s;await t.delete(e.request.url)}catch(e){}return t})):void e.respondWith((async()=>{try{const t=await s,a=await t.match(e.request);if(a){const e=Number(a.headers.get("x-ts")||0);if(Date.now()-e<3e4)return a}const r=await textDbResponse(e.request);if(r&&r.ok){const s=await r.clone().arrayBuffer(),a=new Headers(r.headers);a.set("x-ts",String(Date.now())),t.put(e.request,new Response(s,{status:r.status,statusText:r.statusText,headers:a})).catch(()=>{})}return r}catch(t){try{const t=await s,a=await t.match(e.request);if(a)return a}catch(e){}return Response.error()}})())}if(s.origin!==self.location.origin)return;const a="navigate"===e.request.mode||/\.html?$/.test(s.pathname)||s.pathname.endsWith("/"),r=s.pathname.includes("/library/")&&s.pathname.endsWith("/app.js"),n=s.pathname.endsWith("/assets/library-premium-bridge.js");a||r||n?e.respondWith((async()=>{try{const t=await fetch(e.request);if(t&&t.ok){const s=t.clone();caches.open(CACHE).then(t=>t.put(e.request,s)).catch(()=>{})}return t}catch(t){const s=await caches.match(e.request);if(s)return s;if("navigate"===e.request.mode){const e=await caches.match("./");if(e)return e}return Response.error()}})()):e.respondWith((async()=>{if(HASHED_ASSET.test(s.pathname)){const t=await caches.match(e.request);if(t)return t}const t=await caches.match(e.request),a=fetch(e.request).then(t=>{if(t&&t.ok){const s=t.clone();caches.open(CACHE).then(t=>t.put(e.request,s)).catch(()=>{})}return t}).catch(()=>t||("navigate"===e.request.mode?caches.match("./"):Response.error()));return t||a})())});
+const CACHE = 'medilingua-v22';
+const CORE = ['./', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const HASHED_ASSET = /\/assets\/.*-[A-Za-z0-9_-]{8,}\.[a-z0-9]+$/i;
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+  );
+  self.clients.claim();
+});
+
+async function networkFirst(request) {
+  try {
+    const response = await fetch(request);
+    // Range-ответы (video/audio) и неполные ответы нельзя сохранять в Cache API.
+    if (response.status === 200 && !request.headers.has('range')) {
+      const cache = await caches.open(CACHE);
+      await cache.put(request, response.clone()).catch(() => undefined);
+    }
+    return response;
+  } catch {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    if (request.mode === 'navigate') {
+      const appShell = await caches.match('./');
+      if (appShell) return appShell;
+    }
+    return Response.error();
+  }
+}
+
+async function cacheFirst(request) {
+  const cached = await caches.match(request);
+  // Vite filename hash меняется при каждом новом bundle, поэтому повторный
+  // сетевой запрос для такого файла не нужен.
+  return cached || networkFirst(request);
+}
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  // Запросы к textdb.dev и другим доменам идут напрямую, без кеша.
+  if (url.origin !== self.location.origin) return;
+  // service worker сам проверяется браузером отдельно; media range — сетью.
+  if (url.pathname.endsWith('/sw.js') || event.request.headers.has('range')) return;
+
+  if (HASHED_ASSET.test(url.pathname)) {
+    event.respondWith(cacheFirst(event.request));
+    return;
+  }
+
+  // HTML и остальные файлы обновляем из сети, с кэшем только для офлайна.
+  event.respondWith(networkFirst(event.request));
+});
