@@ -1,1 +1,0 @@
-import{u as r,r as o,j as a}from"./index-qbX-ZP2r.js";import{P as n}from"./Patient3DShowcase-C0Ucyx_2.js";import"./arrow-left-DdkSBkwk.js";function m(){const{setPage:t}=r(),[e,s]=o.useState("USMLE");return a.jsx("div",{className:"page patient3d-page",children:a.jsx(n,{track:e,onTrackChange:s,onBack:()=>t("dashboard"),backLabel:"На главную"})})}export{m as default};
